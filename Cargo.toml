@@ -1,0 +1,16 @@
+[package]
+name = "advent-of-code-2026"
+version = "0.1.0"
+edition = "2024"
+description = """
+Advent of Code is an Advent calendar of small programming
+puzzles for a variety of skill levels that can be solved
+in any programming language you like. People use them as
+interview prep, company training, university coursework,
+practice problems, a speed contest, or to challenge each
+other.
+"""
+
+[dependencies]
+itertools = "0.15.0"
+rayon = "1.12.0"
