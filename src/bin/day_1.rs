@@ -91,9 +91,51 @@ pub mod part_1 {
     }
 }
 
+
+/// Module for the solver for part 2.
+pub mod part_2 {
+    use super::*;
+
+    /// Solver for part 2.
+    pub fn solve(input: &str) -> usize {
+        type Map = HashMap<usize, usize>;
+        let mut map: Map = HashMap::new();
+        for line in input.lines() {
+            if line.is_empty() { break; }
+            let key = line.parse::<usize>().unwrap();
+            *map.entry(key).or_default() += 1;
+        }
+
+        // Get the bottom 3 and multiply them
+        map.iter()
+            .sorted_by_key(|(_, value)| *value)
+            .take(3)
+            .map(|(key, _)| key)
+            .fold(1, |result, current| result * current)
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        #[test]
+        fn test() {
+            let expected = 193050;
+            let result = solve(TEST_INPUT);
+            assert_eq!(
+                result,
+                expected,
+                "expected {expected}, but found {result}"
+            );
+        }
+    }
+}
+
 fn main() {
     let result = part_1::solve(INPUT);
     println!("result part 1: {result}");
+    let result = part_2::solve(INPUT);
+    println!("result part 2: {result}");
 }
 
 /// The puzzle input.
