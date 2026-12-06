@@ -151,9 +151,62 @@ pub mod part_1 {
     }
 }
 
+/// Module for the solver for part 2.
+pub mod part_2 {
+    use super::*;
+    
+    static KEYS: [char; 6] = [ 'r', 'v', 'b', 'g', 'y', 'o' ];
+    
+    /// Solver for part 1.
+    pub fn solve(input: &str) -> usize {
+        let input = input.trim();
+        let size = input.len();
+
+        let mut map = HashMap::<char, usize>::new();
+        for key in input.chars() {
+            *map.entry(key).or_default() += 1
+        }
+
+        let mut output = String::with_capacity(size);
+        'chars: for _ in 0..size {
+            for key in KEYS.iter() {
+                if let Some(value) = map.get_mut(&key) && *value > 0 {
+                    *value -= 1;
+                    output.push(*key);
+                    continue 'chars;
+                }
+            }
+        }
+
+        part_1::solve(&output)
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        #[test]
+        fn test_vrvbvg() {
+            assert_eq!(solve("vrvbvg"), 33)
+        }
+
+        #[test]
+        fn test_groovyyoyo() {
+            assert_eq!(solve("groovyyoyo"), 55)
+        }
+
+        #[test]
+        fn test_roygbvroygbvroygbv() {
+            assert_eq!(solve("roygbvroygbvroygbv"), 103)
+        }
+    }
+}
+
 fn main() {
     let result = part_1::solve(INPUT);
     println!("result part 1: {result}");
+    let result = part_2::solve(INPUT);
+    println!("result part 2: {result}");
 }
 
 /// The puzzle input.
