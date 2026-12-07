@@ -15,6 +15,20 @@ Advent of Code is an Advent calendar of small programming puzzles for a variety 
 
 Just like last year, I will be doing it in Rust. Rust is a fast, memory-safe, and productive programming language that can run on embedded devices, web services, and more.
 
+## Progress
+
+Here is my progress thus far:
+
+<br><div align="center"><center>
+
+|  Day   |       1       |       2       |       3      |  4  |  5  |  6  |  7  |
+|--------|---------------|---------------|--------------|-----|-----|-----|-----|
+| Part 1 | $\checkmark$  | $\checkmark$  | $\checkmark$ |     |     |     |     |
+| Part 2 | $\checkmark$  | $\checkmark$  | $\checkmark$ |     |     |     |     |
+
+</center></div><br>
+
+
 ## License
 
 All files in this repository fall under a [license](license).
