@@ -157,7 +157,7 @@ pub mod part_2 {
     
     static KEYS: [char; 6] = [ 'r', 'v', 'b', 'g', 'y', 'o' ];
     
-    /// Solver for part 1.
+    /// Solver for part 2.
     pub fn solve(input: &str) -> usize {
         let input = input.trim();
         let size = input.len();
