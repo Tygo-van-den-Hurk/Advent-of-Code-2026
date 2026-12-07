@@ -108,6 +108,8 @@
 //! 
 //! Analyze your map of all the trees in the area. How many squares does the map contain?
 
+use ::advent_of_code_2026::prelude::*;
+
 /// Module for the solver for part 1.
 pub mod part_1 {
 
@@ -239,9 +241,119 @@ pub mod part_1 {
     }
 }
 
+/// Module for the solver for part 2.
+pub mod part_2 {
+    use super::*;
+    
+    /// Solver for part 2.
+    pub fn solve(input: &str) -> usize {
+        let field = part_1::to_field(input);
+
+        let trees: HashSet<(i32, i32)> = field
+            .iter()
+            .enumerate()
+            .flat_map(|(y, row)| {
+                row.iter().enumerate().filter_map(move |(x, tile)| {
+                    (!tile.is_ground()).then_some((x as i32, y as i32))
+                })
+            })
+            .collect();
+
+        let mut total = 0;
+
+        for &(ax, ay) in &trees {
+            for &(bx, by) in &trees {
+                let dx = bx - ax;
+                let dy = by - ay;
+
+                if dx == 0 && dy == 0 {
+                    continue;
+                }
+
+                // Rotate the edge 90 degrees.
+                let c = (bx - dy, by + dx);
+                let d = (ax - dy, ay + dx);
+
+                if trees.contains(&c) && trees.contains(&d) {
+                    total += 1;
+                }
+            }
+        }
+
+        // Every square is counted exactly four times.
+        total / 4
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        fn assert_eq(result: usize, expected: usize) {
+            assert_eq!(
+                result,
+                expected,
+                "expected {expected}, but found {result}"
+            );
+        }
+
+        #[test]
+        fn test_1() {
+            let expected = 1;
+
+            let input = "#...#\n.....\n.....\n.....\n#...#";
+            let result = solve(input);
+            assert_eq(result, expected);
+
+            let input = ".#...\n....#\n.....\n#....\n...#.";
+            let result = solve(input);
+            assert_eq(result, expected);
+
+            let input = "..#..\n.....\n#...#\n.....\n..#..";
+            let result = solve(input);
+            assert_eq(result, expected);
+
+            let input = "....#..\n.......\n#......\n.......\n......#\n.......\n..#....";
+            let result = solve(input);
+            assert_eq(result, expected);
+        }
+        
+        #[test]
+        fn test_5() {
+            let expected = 5;
+            let input = "#.###\n.##.#\n##.##\n.#.#.\n.##.#";
+            let result = solve(input);
+            assert_eq(result, expected);
+        }
+
+        #[test]
+        fn test_6() {
+            let expected = 6;
+
+            let input = "#..#..#\n.......\n.......\n#..#..#\n.......\n.......\n#..#..#";
+            let result = solve(input);
+            assert_eq(result, expected);
+
+
+            let input = "..#....\n....#..\n.#....#\n...#...\n#....#.\n..#....\n....#..";
+            let result = solve(input);
+            assert_eq(result, expected);
+        }
+
+        #[test]
+        fn test_196() {
+            let expected = 196;
+            let input = "#######\n#######\n#######\n#######\n#######\n#######\n#######";
+            let result = solve(input);
+            assert_eq(result, expected);
+        }
+    }
+}
+
 fn main() {
     let result = part_1::solve(INPUT);
     println!("result part 1: {result}")
+    let result = part_2::solve(INPUT);
+    println!("result part 2: {result}")
 }
 
 /// The puzzle input.
