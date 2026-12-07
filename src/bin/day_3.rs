@@ -351,7 +351,7 @@ pub mod part_2 {
 
 fn main() {
     let result = part_1::solve(INPUT);
-    println!("result part 1: {result}")
+    println!("result part 1: {result}");
     let result = part_2::solve(INPUT);
     println!("result part 2: {result}")
 }
