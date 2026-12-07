@@ -21,12 +21,12 @@
       devShells.default = devShells.development;
       devShells.development = self'.packages.default.overrideAttrs (old: {
         inherit (config.pre-commit) shellHook;
-        nativeBuildInputs = (builtins.concatLists [
+        nativeBuildInputs = builtins.concatLists [
           (old.nativeBuildInputs or [ ])
           formatters
           packages
           hooks
-        ]);
+        ];
       });
     };
 }
