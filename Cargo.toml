@@ -12,5 +12,8 @@ other.
 """
 
 [dependencies]
+anyhow = "1.0.105"
 itertools = "0.15.0"
 rayon = "1.12.0"
+strum = { version = "0.28.0", features = ["derive"] }
+strum_macros = "0.28.0"
