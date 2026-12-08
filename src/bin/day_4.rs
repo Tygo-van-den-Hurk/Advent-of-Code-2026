@@ -210,6 +210,12 @@ pub mod part_1 {
         }
     }
 
+    impl FromIterator<BarCodeSegment> for BarCode {
+        fn from_iter<T: IntoIterator<Item = BarCodeSegment>>(iter: T) -> Self {
+            Self { data: iter.into_iter().collect() }
+        }
+    }
+
     impl BarCode {
         
         pub fn value(&self) -> usize {
@@ -284,7 +290,26 @@ pub mod part_1 {
     }
 }
 
+
+/// Module for the solver for part 2.
+pub mod part_2 {
+    use super::*;
+    use part_1::*;
+    
+    /// Solver for part 2.
+    pub fn solve(input: &str) -> usize {
+        input.chars()
+            .filter(|c| *c != '\n')
+            .map(BarCodeSegment::try_from)
+            .map(|result| result.expect("Not a valid segment"))
+            .collect::<BarCode>()
+            .value()
+    }
+}
+
 fn main() {
     let result = part_1::solve(INPUT);
     println!("result part 1: {result}");
+    let result = part_2::solve(INPUT);
+    println!("result part 2: {result}");
 }
