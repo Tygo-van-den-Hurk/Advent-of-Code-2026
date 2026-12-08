@@ -21,10 +21,10 @@ Here is my progress thus far:
 
 <br><div align="center"><center>
 
-|  Day   |       1       |       2       |       3      |  4  |  5  |  6  |  7  |
-|--------|---------------|---------------|--------------|-----|-----|-----|-----|
-| Part 1 | $\checkmark$  | $\checkmark$  | $\checkmark$ |     |     |     |     |
-| Part 2 | $\checkmark$  | $\checkmark$  | $\checkmark$ |     |     |     |     |
+|  Day   |       1       |       2       |       3      |       4      |  5  |  6  |  7  |
+|--------|---------------|---------------|--------------|--------------|-----|-----|-----|
+| Part 1 | $\checkmark$  | $\checkmark$  | $\checkmark$ | $\checkmark$ |     |     |     |
+| Part 2 | $\checkmark$  | $\checkmark$  | $\checkmark$ | $\checkmark$ |     |     |     |
 
 </center></div><br>
 
