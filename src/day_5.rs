@@ -186,6 +186,20 @@ pub mod part_1 {
         }
     }
 
+    impl<U> Add<U> for Instruction
+    where
+        U: FromStr<Err: Debug>
+            + Debug + Octal
+            + Mul<usize, Output = U>
+            + Div<usize, Output = U>,
+    {
+        type Output = U;
+
+        fn add(self, rhs: U) -> Self::Output {
+            &self + rhs
+        }
+    }
+
     impl<U> Add<U> for &Instruction
     where 
         U: FromStr<Err: Debug>
@@ -431,10 +445,35 @@ pub mod part_1 {
 
 /// Module for the solver for part 2.
 pub mod part_2 {
-    use super::*;
+    use crate::day_5::part_1::Instruction;
+
+use super::*;
     
     /// Solver for part 2.
     pub fn solve(input: &str) -> usize {
-        todo!()
+        let instructions: Vec<Instruction> = input.trim()
+            .split_whitespace()
+            .map(|string| Instruction::try_from(string))
+            .map(|result| result.expect("could not parse instruction"))
+            .collect();
+        
+        // Fixed point calculation.
+        let mut old = HashSet::new();
+        old.insert(0);
+        loop {
+            let mut new = old.clone();
+            for &number in &new.clone() {
+                for &instruction in &instructions {
+                    let result = instruction + number;
+                    if result <= 9999 {
+                        new.insert(result);
+                    }
+                }
+            }
+
+            if old.len() == new.len() { break } else { old = new }
+        }
+        
+        old.into_iter().sum()
     }
 }
