@@ -23,7 +23,7 @@ Here is my progress thus far:
 
 |  Day   | [1](src/bin/day_1.rs) | [2](src/bin/day_2.rs) | [3](src/bin/day_3.rs) | [4](src/bin/day_4.rs) | [5](src/bin/day_5.rs) | [6](src/bin/day_6.rs) | [7](src/bin/day_7.rs) |
 |--------|-----------------------|-----------------------|-----------------------|-----------------------|-----------------------|-----------------------|-----------------------|
-| Part 1 |      $\checkmark$     |      $\checkmark$     |      $\checkmark$     |      $\checkmark$     |                       |                       |                       |
+| Part 1 |      $\checkmark$     |      $\checkmark$     |      $\checkmark$     |      $\checkmark$     |      $\checkmark$     |                       |                       |
 | Part 2 |      $\checkmark$     |      $\checkmark$     |      $\checkmark$     |      $\checkmark$     |                       |                       |                       |
 
 </center></div><br>
