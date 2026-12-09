@@ -10,5 +10,10 @@ pub mod prelude {
     pub use ::strum_macros::EnumIter;
     pub use ::std::sync::LazyLock;
     pub use ::anyhow::Context;
+    pub use ::std::ops::AddAssign;
+    pub use ::std::ops::Add;
+    pub use ::std::ops::Div;
+    pub use ::std::ops::Mul;
+    pub use ::regex::Regex;
     pub use ::std::fmt;
 }
