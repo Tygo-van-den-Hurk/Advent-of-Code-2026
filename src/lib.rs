@@ -55,6 +55,10 @@ pub mod prelude {
     pub use ::std::str::FromStr;
     pub use ::std::fmt::Debug;
     pub use ::std::fmt;
+
+    pub use ::pest_derive::Parser as Pest;
+    pub use ::pest::iterators::Pair;
+    pub use ::pest::Parser as _;
 }
 
 ::aoc_runner_derive::aoc_lib! { year = 2026 }

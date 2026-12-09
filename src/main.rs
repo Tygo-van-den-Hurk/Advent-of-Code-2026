@@ -1,6 +1,8 @@
 //! Main CLI
 
-use advent_of_code_2026::prelude::*;
+use ::advent_of_code_2026::prelude::*;
+use ::advent_of_code_2026::*;
+use self::{Day::*, Part::*};
 
 /// The part of the day the solution for.
 #[derive(ValueEnum, Clone, Debug)]
@@ -60,54 +62,57 @@ pub struct Args {
 /// Gets input for a given day.
 fn get_input(args: &Args) -> &'static str {
     match args.day {
-        Day::Day1 => ::advent_of_code_2026::day_1::INPUT,
-        Day::Day2 => ::advent_of_code_2026::day_2::INPUT,
-        Day::Day3 => ::advent_of_code_2026::day_3::INPUT,
-        Day::Day4 => ::advent_of_code_2026::day_4::INPUT,
-        Day::Day5 => ::advent_of_code_2026::day_5::INPUT,
-        Day::Day6 => ::advent_of_code_2026::day_6::INPUT,
-        Day::Day7 => ::advent_of_code_2026::day_7::INPUT,
+        Day1 => day_1::INPUT,
+        Day2 => day_2::INPUT,
+        Day3 => day_3::INPUT,
+        Day4 => day_4::INPUT,
+        Day5 => day_5::INPUT,
+        Day6 => day_6::INPUT,
+        Day7 => day_7::INPUT,
+    }
+}
+
+fn run(args: &Args) -> Box<dyn Debug> {
+    let input = get_input(&args);
+    match args.day {
+        Day1 => match args.part {
+            Part1 => Box::new(day_1::part_1::solve(input)),
+            Part2 => Box::new(day_1::part_2::solve(input)),
+        }
+        
+        Day2 => match args.part {
+            Part1 => Box::new(day_2::part_1::solve(input)),
+            Part2 => Box::new(day_2::part_2::solve(input)),
+        },
+
+        Day3 => match args.part {
+            Part1 => Box::new(day_3::part_1::solve(input)),
+            Part2 => Box::new(day_3::part_2::solve(input)),
+        },
+        
+        Day4 => match args.part {
+            Part1 => Box::new(day_4::part_1::solve(input)),
+            Part2 => Box::new(day_4::part_2::solve(input)),
+        },
+
+        Day5 => match args.part {
+            Part1 => Box::new(day_5::part_1::solve(input)),
+            Part2 => Box::new(day_5::part_2::solve(input)),
+        },
+
+        Day6 => match args.part {
+            Part1 => Box::new(day_6::part_1::solve(input)),
+            Part2 => Box::new(day_6::part_2::solve(input)),
+        },
+
+        Day7 => match args.part {
+            Part1 => Box::new(day_7::part_1::solve(input)),
+            Part2 => Box::new(day_7::part_2::solve(input)),
+        },
     }
 }
 
 fn main() {
     let args = Args::parse();
-    let input = get_input(&args);
-    println!("{}", match args.day {
-        
-        Day::Day1 => match args.part {
-            Part::Part1 => ::advent_of_code_2026::day_1::part_1::solve(input),
-            Part::Part2 => ::advent_of_code_2026::day_1::part_2::solve(input),
-        }
-        
-        Day::Day2 => match args.part {
-            Part::Part1 => ::advent_of_code_2026::day_2::part_1::solve(input),
-            Part::Part2 => ::advent_of_code_2026::day_2::part_2::solve(input),
-        },
-
-        Day::Day3 => match args.part {
-            Part::Part1 => ::advent_of_code_2026::day_3::part_1::solve(input),
-            Part::Part2 => ::advent_of_code_2026::day_3::part_2::solve(input),
-        },
-        
-        Day::Day4 => match args.part {
-            Part::Part1 => ::advent_of_code_2026::day_4::part_1::solve(input),
-            Part::Part2 => ::advent_of_code_2026::day_4::part_2::solve(input),
-        },
-
-        Day::Day5 => match args.part {
-            Part::Part1 => ::advent_of_code_2026::day_5::part_1::solve(input),
-            Part::Part2 => ::advent_of_code_2026::day_5::part_2::solve(input),
-        },
-
-        Day::Day6 => match args.part {
-            Part::Part1 => ::advent_of_code_2026::day_6::part_1::solve(input),
-            Part::Part2 => ::advent_of_code_2026::day_6::part_2::solve(input),
-        },
-
-        Day::Day7 => match args.part {
-            Part::Part1 => ::advent_of_code_2026::day_7::part_1::solve(input),
-            Part::Part2 => ::advent_of_code_2026::day_7::part_2::solve(input),
-        },
-    })
+    println!("{:?}", run(&args));
 }

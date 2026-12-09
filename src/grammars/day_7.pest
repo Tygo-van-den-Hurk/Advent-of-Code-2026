@@ -1,0 +1,67 @@
+WHITESPACE = _{ " " | "\t" }
+
+/// The list of statements.
+List = _{ SOI ~ ( Statement ~ "\n" )* ~ EOI }
+
+/// A single statement.
+Single = _{ SOI ~ Statement ~ EOI }
+
+/// An identifier for a place.
+Identifier = @{ ASCII_ALPHA_UPPER+ }
+
+/// A integer of any size.
+Number = @{ ASCII_DIGIT+ }
+
+/// A coordinate is a tuple of x and y coordinates like `(x,y)`.
+Coordinate = { 
+    #x = Number ~ 
+    "," ~ 
+    #y = Number 
+}
+
+/// An absolute location to an identifier.
+///
+/// Has the form `<i> is at <x,y>`.
+Absolute = { 
+    #identifier = Identifier ~
+    "is at" ~
+    #coordinate = Coordinate
+}
+
+/// A location calculated between 2 other locations.
+///
+/// Has the form `<i> is between <i> and <i>`.
+Average = { 
+    #identifier = Identifier ~
+    "is between" ~
+    #identifier_1 = Identifier ~
+    "and" ~
+    #identifier_2 = Identifier
+}
+
+/// A direction either positive (`+`) or negative (`-`).
+Direction = { "+" | "-" }
+
+/// A displacement is a tuple of x and y coordinates and their direction like
+/// `(+/-x,+/-y)`.
+Displacement = { 
+    #x_direction = Direction ~
+    #x = Number ~
+    "," ~
+    #y_direction = Direction ~
+    #y = Number
+}
+
+/// A relative location to an identifier from another identifier.
+///
+/// Has the form `<i> is <x,y> from <i>`.
+Relative = { 
+    #identifier = Identifier ~
+    "is" ~
+    #displacement = Displacement ~
+    "from" ~ 
+    #source = Identifier
+}
+
+/// A has a location and directions to it.
+Statement = _{ Absolute | Average | Relative }
