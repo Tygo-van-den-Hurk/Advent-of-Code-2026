@@ -16,4 +16,23 @@ pub mod prelude {
     pub use ::std::ops::Mul;
     pub use ::regex::Regex;
     pub use ::std::fmt;
+    pub use ::clap::Parser;
+    pub use ::clap::ValueEnum;
+
+    #[derive(ValueEnum, Clone, Debug)]
+    pub enum Part {
+        /// Part 1 for a given day.
+        #[value(name = "part_1")]
+        Part1,
+        /// Part 2 for a given day
+        #[value(name = "part_2")]
+        Part2,
+    }
+
+    #[derive(Parser, Clone, Debug)]
+    #[command(version, about, long_about = None)]
+    pub struct DayArgs {
+        /// What part to get the solution for.
+        pub part: Part,
+    }
 }

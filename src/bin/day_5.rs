@@ -431,6 +431,8 @@ use super::*;
 }
 
 fn main() {
-    let result = part_1::solve(INPUT);
-    println!("result part 1: {result}");
+    println!("{}", match DayArgs::parse().part {
+        Part::Part1 => part_1::solve(INPUT),
+        Part::Part2 => todo!(),
+    });
 }
