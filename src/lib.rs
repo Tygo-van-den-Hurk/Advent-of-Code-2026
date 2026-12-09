@@ -41,6 +41,7 @@ pub mod prelude {
     pub use ::clap::Parser;
     pub use ::clap::ValueEnum;
 
+    pub use ::std::collections::VecDeque;
     pub use ::std::collections::HashMap;
     pub use ::std::collections::HashSet;
     pub use ::std::sync::LazyLock;

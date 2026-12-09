@@ -65,8 +65,8 @@ fn get_input(args: &Args) -> &'static str {
         Day::Day3 => ::advent_of_code_2026::day_3::INPUT,
         Day::Day4 => ::advent_of_code_2026::day_4::INPUT,
         Day::Day5 => ::advent_of_code_2026::day_5::INPUT,
-        Day::Day6 => todo!(),
-        Day::Day7 => todo!(),
+        Day::Day6 => ::advent_of_code_2026::day_6::INPUT,
+        Day::Day7 => ::advent_of_code_2026::day_7::INPUT,
     }
 }
 
