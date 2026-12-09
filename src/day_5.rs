@@ -1,4 +1,4 @@
-//! # Advent of Code: Day 4
+//! # Advent of Code: Day 5
 //! 
 //! You leave the mountains of shipping containers and turn the corner to
 //! arrive at some kind of large manufacturing facility. Although the facility
@@ -96,15 +96,14 @@
 //! 
 
 /// The input for this days puzzle.
-pub const INPUT: &'static str = include_str!("../../data/day-5.txt");
+pub const INPUT: &'static str = include_str!("../data/day-5.txt");
 
-use ::advent_of_code_2026::prelude::*;
+use crate::prelude::*;
+crate::day! { day5 }
 
 /// Module for the solver for part 1.
 pub mod part_1 {
-    use std::{fmt::{Debug, Octal}, str::FromStr};
-
-use super::*;
+    use super::*;
 
     /// Instructions to manipulate the microwave.
     #[derive(Hash, Clone, Copy, Debug, PartialEq, Eq)]
@@ -430,9 +429,12 @@ use super::*;
     }
 }
 
-fn main() {
-    println!("{}", match DayArgs::parse().part {
-        Part::Part1 => part_1::solve(INPUT),
-        Part::Part2 => todo!(),
-    });
+/// Module for the solver for part 2.
+pub mod part_2 {
+    use super::*;
+    
+    /// Solver for part 2.
+    pub fn solve(input: &str) -> usize {
+        todo!()
+    }
 }

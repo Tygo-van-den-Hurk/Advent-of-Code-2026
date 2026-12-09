@@ -50,9 +50,10 @@
 //! three IDs which appear most often?
 
 /// The input for this days puzzle.
-pub const INPUT: &'static str = include_str!("../../data/day-1.txt");
+pub const INPUT: &'static str = include_str!("../data/day-1.txt");
 
-use advent_of_code_2026::prelude::*;
+use crate::prelude::*;
+crate::day! { day1 }
 
 /// Module for the solver for part 1.
 pub mod part_1 {
@@ -94,7 +95,6 @@ pub mod part_1 {
     }
 }
 
-
 /// Module for the solver for part 2.
 pub mod part_2 {
     use super::*;
@@ -132,13 +132,6 @@ pub mod part_2 {
             );
         }
     }
-}
-
-fn main() {
-    println!("{}", match DayArgs::parse().part {
-        Part::Part1 => part_1::solve(INPUT),
-        Part::Part2 => part_2::solve(INPUT),
-    });
 }
 
 /// The puzzle test input.
