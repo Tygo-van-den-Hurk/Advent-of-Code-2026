@@ -119,6 +119,9 @@
         settings = {
           no-unicode = true;
           hidden = true;
+          config.files.extend-exclude = [
+            "data/*"
+          ];
         };
       };
 
