@@ -108,6 +108,9 @@
 //! 
 //! Analyze your map of all the trees in the area. How many squares does the map contain?
 
+/// The input for this days puzzle.
+pub const INPUT: &'static str = include_str!("../../data/day-3.txt");
+
 use ::advent_of_code_2026::prelude::*;
 
 /// Module for the solver for part 1.
@@ -355,6 +358,3 @@ fn main() {
     let result = part_2::solve(INPUT);
     println!("result part 2: {result}")
 }
-
-/// The puzzle input.
-pub const INPUT: &'static str = include_str!("../../data/day-3.txt");

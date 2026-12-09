@@ -49,6 +49,9 @@
 //! Analyze your list of IDs. What do you get if you multiply together the
 //! three IDs which appear most often?
 
+/// The input for this days puzzle.
+pub const INPUT: &'static str = include_str!("../../data/day-1.txt");
+
 use advent_of_code_2026::prelude::*;
 
 /// Module for the solver for part 1.
@@ -137,9 +140,6 @@ fn main() {
     let result = part_2::solve(INPUT);
     println!("result part 2: {result}");
 }
-
-/// The puzzle input.
-pub const INPUT: &'static str = include_str!("../../data/day-1.txt");
 
 /// The puzzle test input.
 pub const TEST_INPUT: &'static str = r#"57
