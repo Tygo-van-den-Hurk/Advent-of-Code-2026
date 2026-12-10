@@ -46,6 +46,10 @@ pub enum Day {
     /// Day 7 for this year
     #[value(name = "day_7")]
     Day7,
+
+    /// Day 8 for this year
+    #[value(name = "day_8")]
+    Day8,
 }
 
 #[derive(Parser, Clone, Debug)]
@@ -69,6 +73,7 @@ fn get_input(args: &Args) -> &'static str {
         Day5 => day_5::INPUT,
         Day6 => day_6::INPUT,
         Day7 => day_7::INPUT,
+        Day8 => day_8::INPUT,
     }
 }
 
@@ -108,6 +113,11 @@ fn run(args: &Args) -> Box<dyn Debug> {
         Day7 => match args.part {
             Part1 => Box::new(day_7::part_1::solve(input)),
             Part2 => Box::new(day_7::part_2::solve(input)),
+        },
+
+        Day8 => match args.part {
+            Part1 => Box::new(day_8::part_1::solve(input)),
+            Part2 => Box::new(day_8::part_2::solve(input)),
         },
     }
 }
